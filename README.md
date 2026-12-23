@@ -96,4 +96,4 @@ ARCHは、このデザイン研究のために作成した架空ブランドで�
 ## シリーズ
 
 このリポジトリはアパレル・ペルソナシリーズ4作のうちの1つです。  
-ナビゲーターページ: [apparel-design](https://github.com/torifo/apparel-design)
+ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
