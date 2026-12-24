@@ -4,11 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARCH — Wear What You Mean</title>
+  <meta name="description" content="自分の言葉で語れる服を。ARCHは「正直に生きる」をテーマにした、渋谷のブランドです。架空のブランドのデザイン習作です。">
+  <meta name="theme-color" content="#090907">
+  <link rel="canonical" href="https://design.apparel-street.riumu.net/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090907'/%3E%3Cpath d='M6 27V16a10 10 0 0 1 20 0v11h-6V16a4 4 0 0 0-8 0v11z' fill='%23C8FF00'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARCH — Wear What You Mean">
+  <meta property="og:description" content="自分の言葉で語れる服を。「正直に生きる」をテーマにした、渋谷のブランド。">
+  <meta property="og:url" content="https://design.apparel-street.riumu.net/">
+  <meta property="og:image" content="https://design.apparel-street.riumu.net/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="暗い白黒の写真の上に、WEAR WHAT YOU MEAN. の太い文字。最後の一語だけ蛍光の黄緑">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <!-- 字体の返事を待たずに画面を出す。届いたら差し替わる -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+JP:wght@400..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+JP:wght@400..900&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+JP:wght@400..900&display=swap">
+  </noscript>
 
   <style>
     /* ── Reset ───────────────────────────────────────── */
@@ -19,21 +41,27 @@
       --bg-sub:      #111110;
       --bg-card:     #131310;
       --fg:          #F4EFE6;
-      --fg-muted:    #6B6560;
-      --border:      #1D1D1A;
+      --fg-muted:    #A39C92;   /* 補足の文字（黒い地） */
+      --ink-muted:   #5E5852;   /* 補足の文字（クリームの地） */
+      --line:        #6B6560;   /* 飾りの線 */
+      --border:      #2B2B27;
       --accent:      #C8FF00;
-      --accent-warm: #E8C84A;
-      --font-display: 'Clash Display', 'Noto Sans JP', sans-serif;
+      --font-display: 'Clash Display', 'Arial Black', 'Noto Sans JP', sans-serif;
       --font-body:    'DM Sans', 'Noto Sans JP', sans-serif;
       --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+      --head:         64px;     /* 頭の帯の高さ */
+      --edge:         clamp(1.25rem, 4vw, 2.5rem);
+      --gutter:       max(var(--edge), calc((100vw - 1440px) / 2));   /* 左右の余白 */
+      --gap-y:        4.5rem;   /* 節の間隔 */
     }
 
     html {
-      scroll-behavior: smooth;
-      /* 日本語禁則処理 */
+      scroll-padding-top: calc(var(--head) + 8px);
+      word-break: normal;
       line-break: strict;
-      overflow-wrap: anywhere;
-      text-rendering: optimizeLegibility;
+      overflow-wrap: break-word;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;   /* 押した手応えは :active で返す */
       -webkit-font-smoothing: antialiased;
     }
 
@@ -42,300 +70,298 @@
       color: var(--fg);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      cursor: none;
+      line-height: 1.7;
     }
-
-    @media (max-width: 768px) { body { cursor: auto; } }
 
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+    .jp { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }   /* 文節（wbr）で折る */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* ── Page Loader ─────────────────────────────────── */
+    .skip {
+      position: fixed;
+      top: 8px;
+      left: var(--gutter);
+      z-index: 3000;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 1.25rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: .875rem;
+      font-weight: 700;
+      translate: 0 -72px;
+      transition: translate .2s var(--ease);
+    }
+    .skip:focus-visible { translate: 0 0; }
+
+    /* ── Page Loader — 写真も字体も JS も待たず、1 秒で自分から消える ── */
     .loader {
       position: fixed;
       inset: 0;
-      background: var(--bg);
       z-index: 2000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2rem;
-      transition: opacity 0.7s var(--ease), visibility 0.7s;
+      background: var(--bg);
+      pointer-events: none;
+      animation: loaderOut .35s var(--ease) .65s both;
     }
-    .loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
     .loader-logo {
       font-family: var(--font-display);
       font-size: clamp(3rem, 10vw, 7rem);
       font-weight: 700;
-      letter-spacing: 0.4em;
-      color: var(--fg);
-      animation: loaderIn 1.2s var(--ease) both;
+      line-height: 1;
+      letter-spacing: .4em;
+      margin-right: -.4em;
+      animation: loaderIn .6s var(--ease) both;
     }
-    .loader-bar {
-      width: 120px;
-      height: 1px;
-      background: var(--border);
-      position: relative;
-      overflow: hidden;
-    }
+    .loader-bar { width: 120px; height: 2px; background: var(--border); }
     .loader-bar::after {
       content: '';
-      position: absolute;
-      inset: 0;
+      display: block;
+      height: 100%;
       background: var(--accent);
-      animation: barFill 1s var(--ease) 0.2s both;
+      transform-origin: left;
+      animation: barFill .6s var(--ease) both;
     }
-    @keyframes loaderIn {
-      from { opacity: 0; letter-spacing: 0.1em; }
-      to   { opacity: 1; letter-spacing: 0.4em; }
-    }
-    @keyframes barFill {
-      from { transform: scaleX(0); transform-origin: left; }
-      to   { transform: scaleX(1); transform-origin: left; }
-    }
+    @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+    @keyframes loaderIn  { from { opacity: 0; letter-spacing: .1em; } }
+    @keyframes barFill   { from { scale: 0 1; } }
 
     /* ── Grain Overlay ───────────────────────────────── */
     .grain {
       position: fixed;
-      inset: -100%;
-      width: 300%;
-      height: 300%;
-      pointer-events: none;
+      inset: -128px;
       z-index: 1000;
-      opacity: 0.04;
-      animation: grainShift 0.4s steps(1) infinite;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .04;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px;
+      animation: grainShift .4s steps(1) infinite;
     }
     @keyframes grainShift {
-      0%  { transform: translate(0, 0); }
-      20% { transform: translate(-8%, -12%); }
-      40% { transform: translate(10%, 8%); }
-      60% { transform: translate(-5%, 20%); }
-      80% { transform: translate(15%, -5%); }
+      20% { translate: -40px -64px; }
+      40% { translate: 56px 48px; }
+      60% { translate: -32px 96px; }
+      80% { translate: 80px -32px; }
     }
 
-    /* ── Custom Cursor ───────────────────────────────── */
-    .cursor-dot {
-      position: fixed;
-      width: 6px;
-      height: 6px;
+    /* ── Buttons — 標準 16px・小 14px、高さ 48px、太さ 700、角は落とさない ── */
+    .cta, .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      border: 0;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: translate .25s var(--ease), scale .25s var(--ease);
+    }
+    .cta {
+      gap: .9rem;
+      padding: 0 1.75rem;
       background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.2s, opacity 0.2s;
+      color: var(--bg);
+      font-size: 1rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .cursor-ring {
-      position: fixed;
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(244,239,230,0.4);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: width 0.5s var(--ease), height 0.5s var(--ease), border-color 0.3s, opacity 0.3s;
+    .menu-btn { gap: .6rem; background: none; color: var(--fg); font-size: .875rem; }
+    .cta:active, .menu-btn:active { scale: .97; transition-duration: .06s; }
+    .cta::after, .cat-link::after {
+      content: '→';
+      content: '→' / '';
+      transition: translate .3s var(--ease);
     }
-    .cursor-dot.hover  { width: 0; height: 0; opacity: 0; }
-    .cursor-ring.hover { width: 56px; height: 56px; border-color: var(--accent); }
 
-    @media (max-width: 768px) { .cursor-dot, .cursor-ring { display: none; } }
-
-    /* ── Nav ─────────────────────────────────────────── */
-    nav {
+    /* ── Header ──────────────────────────────────────── */
+    .site-head {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      inset: 0 0 auto;
       z-index: 500;
-      padding: 1.5rem 2.5rem;
+      height: var(--head);
+      padding-inline: var(--gutter);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background 0.4s, border-bottom 0.4s;
+      border-bottom: 1px solid transparent;
+      transition: background-color .3s, border-color .3s;
     }
-    nav.scrolled {
-      background: rgba(9,9,7,0.92);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
+    .site-head.scrolled, .site-head:has(:popover-open) { background: rgb(9 9 7 / .92); border-color: var(--border); }
+    .site-head.scrolled { backdrop-filter: blur(12px); }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
       font-family: var(--font-display);
       font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
-      color: var(--fg);
+      letter-spacing: .25em;
+      transition: color .2s, scale .2s var(--ease);
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-    .nav-link {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-link:hover { color: var(--fg); }
-    .nav-cart {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--fg-muted);
-      transition: color 0.2s;
-    }
-    .nav-cart:hover { color: var(--fg); }
-    @media (max-width: 768px) {
-      nav { padding: 1.25rem 1.5rem; }
-      .nav-links .nav-link { display: none; }
+    .logo:active { scale: .97; }
+    .menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .menu-btn path { transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease); }
+    .site-nav:has(:popover-open) .menu-btn path:first-child { transform: translateY(3px) rotate(45deg); }
+    .site-nav:has(:popover-open) .menu-btn path:last-child  { transform: translateY(-3px) rotate(-45deg); }
+    .cart { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+    .cart svg, .feat-icon svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .cart svg { width: 16px; height: 16px; }
+
+    /* スマホのメニュー：蛍光の面がシャッターのように下り、文字が 1 行ずつせり上がる */
+    @media (width < 761px) {
+      #site-menu {
+        position: fixed;
+        inset: var(--head) 0 auto;
+        width: 100%;
+        height: auto;
+        padding: .25rem var(--gutter) .5rem;
+        border: 0;
+        background: none;
+        color: var(--bg);
+        overflow: clip;
+        transition: display .3s allow-discrete, overlay .3s allow-discrete;
+      }
+      #site-menu::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--accent);
+        transform-origin: top;
+        scale: 1 0;
+        transition: scale .3s var(--ease);
+      }
+      #site-menu::backdrop {
+        background: linear-gradient(transparent var(--head), rgb(9 9 7 / .74) var(--head));
+        opacity: 0;
+        transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete;
+      }
+      #site-menu li { overflow: clip; }
+      #site-menu li + li { border-top: 1px solid rgb(9 9 7 / .28); }
+      #site-menu a {
+        display: flex;
+        align-items: center;
+        min-height: clamp(48px, 18svh, 72px);
+        font-family: var(--font-display);
+        font-size: min(12.6vw, 13svh, 4rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -.01em;
+        text-transform: uppercase;
+        transform-origin: left;
+        translate: 0 100%;
+        transition: translate .35s var(--ease), scale .2s var(--ease);
+      }
+      #site-menu a:active { scale: .97; }
+      #site-menu a:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+      #site-menu .cart { min-height: 56px; font-weight: 700; }
+      #site-menu:popover-open::backdrop { opacity: 1; }
+      #site-menu:popover-open::before { scale: 1; }
+      #site-menu:popover-open a { translate: 0 0; transition-delay: .06s, 0s; }
+      #site-menu:popover-open li:nth-child(2) a { transition-delay: .11s, 0s; }
+      #site-menu:popover-open li:nth-child(3) a { transition-delay: .16s, 0s; }
+      @starting-style {
+        #site-menu:popover-open::backdrop { opacity: 0; }
+        #site-menu:popover-open::before { scale: 1 0; }
+        #site-menu:popover-open a { translate: 0 100%; }
+      }
     }
 
     /* ── Hero ────────────────────────────────────────── */
     .hero {
       position: relative;
-      height: 100svh;
-      min-height: 600px;
-      overflow: hidden;
+      isolation: isolate;
+      overflow: clip;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      min-height: max(600px, 100svh);
+      padding: calc(var(--head) + .75rem) var(--gutter) 2.5rem;
     }
-    .hero-img-wrap {
-      position: absolute;
-      inset: 0;
+    .hero-img { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+    .hero-img img {
+      height: calc(100% - 3.5rem);   /* 顔が頭の帯に隠れないように下げる */
+      margin-top: 3.5rem;
+      object-position: 50% 3%;
+      filter: grayscale(100%) brightness(.5) contrast(1.1);
+      animation: settle 6s ease-out both;
     }
-    .hero-img-wrap img {
-      filter: grayscale(100%) brightness(0.38) contrast(1.1);
-      transform: scale(1.08);
-      transition: transform 9s ease;
-    }
-    .hero-img-wrap::after {
+    .hero-img::after {
       content: '';
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to top, var(--bg) 0%, rgba(9,9,7,0.68) 46%, transparent 100%),
-        linear-gradient(to right, rgba(9,9,7,0.52) 0%, transparent 58%),
-        repeating-linear-gradient(90deg, rgba(200,255,0,.13) 0 1px, transparent 1px 8.33%);
-      mix-blend-mode: normal;
+        linear-gradient(var(--top, var(--bg) 3.5rem), transparent 8rem),
+        linear-gradient(to top, var(--bg) 0%, rgb(9 9 7 / .68) 46%, transparent 100%),
+        linear-gradient(to right, rgb(9 9 7 / .52) 0%, transparent 58%),
+        repeating-linear-gradient(90deg, rgb(200 255 0 / .13) 0 1px, transparent 1px calc(100% / 12));
     }
-    .hero-city-tag {
-      position: absolute;
-      right: 2.5rem;
-      top: 48%;
-      z-index: 3;
+    .eyebrow {
+      color: var(--accent);
+      font-size: .8125rem;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      animation: fadeUp .7s var(--ease) .95s both;
+    }
+    .city-tag {
+      align-self: flex-end;
+      width: 6.6rem;
+      margin-top: .75rem;
       display: grid;
       gap: .35rem;
       color: var(--accent);
-      font-size: .62rem;
-      letter-spacing: .22em;
+      font-size: .75rem;
+      line-height: 1.4;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      text-align: right;
     }
-    .hero-city-tag span {
-      padding: .28rem .45rem;
-      border: 1px solid rgba(200,255,0,.36);
-      background: rgba(9,9,7,.62);
-      backdrop-filter: blur(8px);
-    }
-    .hero-body {
-      position: relative;
-      z-index: 2;
-      padding: 0 2.5rem 4rem;
-    }
-    .hero-eyebrow {
-      position: absolute;
-      top: 5.5rem;   /* nav下に固定 */
-      left: 2.5rem;
-      z-index: 3;
-      font-size: 0.65rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease) 1.6s forwards;
-    }
-    @media (max-width: 768px) {
-      .hero-eyebrow { top: 4.5rem; left: 1.5rem; }
-    }
+    .city-tag span { padding: .3rem .55rem; border: 1px solid rgb(200 255 0 / .4); background: rgb(9 9 7 / .62); }
+    .hero-body { margin-top: auto; padding-top: .75rem; }
     .hero-h1 {
       font-family: var(--font-display);
-      /* vwとvhの小さい方を使い、大画面でも4行がviewport内に収まるよう制限 */
-      font-size: clamp(3.5rem, min(12vw, 13.5vh), 10rem);
+      /* vw と svh の小さいほうで決め、4 行と主ボタンが最初の画面に収まるようにする */
+      font-size: clamp(3.5rem, min(23.5vw, 11.8svh), 10rem);
       font-weight: 700;
-      line-height: 0.87;
-      letter-spacing: -0.025em;
-      margin-bottom: 2rem;
-      overflow: hidden;
+      line-height: .87;
+      letter-spacing: -.025em;
+      margin-bottom: 1.5rem;
     }
-    .hero-h1 .line-wrap { overflow: hidden; display: block; }
-    .hero-h1 .line {
-      display: block;
-      transform: translateY(105%);
-      animation: slideUp 1.1s var(--ease) forwards;
-    }
-    .hero-h1 .line:nth-child(1) .line { animation-delay: 1.3s; }
-    .hero-h1 .line:nth-child(2) .line { animation-delay: 1.42s; }
-    .hero-h1 .line:nth-child(3) .line { animation-delay: 1.54s; }
-    .hero-h1 .line:nth-child(4) .line { animation-delay: 1.66s; color: var(--accent); }
+    .line-wrap { display: block; overflow: clip; }
+    .line { display: block; animation: slideUp .8s var(--ease) .7s both; }
+    .line-wrap:nth-child(2) .line { animation-delay: .78s; }
+    .line-wrap:nth-child(3) .line { animation-delay: .86s; }
+    .line-wrap:nth-child(4) .line { animation-delay: .94s; color: var(--accent); }
     .hero-foot {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.9s var(--ease) 2s forwards;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      animation: fadeUp .7s var(--ease) 1.05s both;
     }
-    .hero-sub {
-      max-width: 30ch;
-      font-size: 0.82rem;
-      color: var(--fg-muted);
-      line-height: 1.75;
-    }
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: var(--accent);
-      color: #09090a;
-      padding: 0.9rem 2.25rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: gap 0.35s var(--ease), transform 0.3s var(--ease);
-    }
-    .hero-cta:hover { gap: 1.5rem; transform: translateY(-2px); }
-    .hero-cta::after { content: '→'; }
-
-    /* scroll indicator */
+    .hero-sub { color: var(--fg-muted); }
+    @media (width < 761px) and (max-height: 699px) { .city-tag { display: none; } }   /* 背の低い画面は、主ボタンを先に入れる */
     .scroll-hint {
       position: absolute;
       bottom: 2rem;
       left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      z-index: 3;
-      opacity: 0;
-      animation: fadeIn 1s var(--ease) 2.5s forwards;
-    }
-    .scroll-hint span {
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
+      translate: -50% 0;
+      display: none;
+      justify-items: center;
+      gap: .4rem;
       color: var(--fg-muted);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s var(--ease) 1.5s both;
     }
     .scroll-line {
       width: 1px;
@@ -343,73 +369,34 @@
       background: linear-gradient(to bottom, var(--fg-muted), transparent);
       animation: scrollPulse 2s ease-in-out 2.5s infinite;
     }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(0.6); }
-    }
+    @keyframes settle  { from { scale: 1.08; } }
+    @keyframes slideUp { from { translate: 0 105%; } }
+    @keyframes fadeUp  { from { opacity: 0; translate: 0 20px; } }
+    @keyframes fadeIn  { from { opacity: 0; } }
+    @keyframes scrollPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; scale: 1 .6; } }
 
-    /* ── Hero mobile — ベーススタイルより後に置かないとカスケードで負ける ── */
-    @media (max-width: 768px) {
-      .hero-body { padding: 0 1.5rem 3rem; }
-      .hero-city-tag { right: 1.5rem; top: 5rem; text-align: left; }
-      .hero-foot {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-      }
-      .hero-sub { max-width: 100%; }
-      .hero-cta {
-        padding: 0.75rem 1.6rem;
-        font-size: 0.72rem;
-      }
-      .scroll-hint { display: none; }
+    /* ヒーローの大文字は、流すと本文より少し速く上へ抜ける（対応するブラウザだけ） */
+    @supports (animation-timeline: scroll()) {
+      .hero-h1 { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+      @keyframes drift { to { translate: 0 -12svh; } }
     }
-
-    /* ── Shared keyframes ────────────────────────────── */
-    @keyframes slideUp {
-      to { transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    /* ── Scroll reveal ───────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: 0.08s; }
-    .d2 { transition-delay: 0.16s; }
-    .d3 { transition-delay: 0.24s; }
-    .d4 { transition-delay: 0.32s; }
 
     /* ── Section chrome ──────────────────────────────── */
-    /* fixed nav 分のスクロールオフセット — anchor遷移時にコンテンツがnavに隠れるのを防ぐ */
-    [id] { scroll-margin-top: 5rem; }
-    .section { padding: 7rem 2.5rem; }
+    .section { padding: var(--gap-y) var(--gutter); }
     .tag {
-      font-size: 0.62rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
       display: flex;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 3rem;
+      gap: .75rem;
+      margin-bottom: 1.75rem;
+      color: var(--fg-muted);
+      font-family: var(--font-body);
+      font-size: .8125rem;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
-    .tag::before {
-      content: '';
-      width: 2rem;
-      height: 1px;
-      background: var(--border);
-      display: block;
-    }
+    .tag::before { content: ''; flex: none; width: 1.25rem; height: 1px; background: var(--line); }
 
     /* ── Arrivals ────────────────────────────────────── */
     /* 意図的な非対称オフセット（spec.md FR-05 / US-02 AC / Key Design Decisions）
@@ -418,598 +405,470 @@
        下部 .cat-grid は対比のため整列している（リズム差を作る意図）。 */
     .arrivals-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1rem;
       align-items: start;
     }
-    .p-card:nth-child(1) { grid-column: 1 / 5; }
-    .p-card:nth-child(2) { grid-column: 5 / 9; margin-top: 5rem; }   /* intentional offset */
-    .p-card:nth-child(3) { grid-column: 9 / 13; }
-    .p-card:nth-child(4) { grid-column: 3 / 7; margin-top: 2.5rem; } /* intentional offset */
-
-    .p-card { position: relative; }
-    .p-img  {
-      aspect-ratio: 3/4;
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-card);
-    }
-    .p-img img {
-      filter: grayscale(15%) brightness(0.95);
-      transition: transform 0.9s var(--ease), filter 0.6s;
-    }
-    .p-card:hover .p-img img {
-      transform: scale(1.07);
-      filter: grayscale(0%) brightness(1);
-    }
+    .p-card:nth-child(2) { margin-top: 2rem; }   /* intentional offset */
+    .p-img { position: relative; aspect-ratio: 3/4; overflow: clip; background: var(--bg-card); }
+    .p-img img { filter: grayscale(15%) brightness(.95); transition: scale .6s var(--ease), filter .4s; }
     .p-badge {
       position: absolute;
-      top: 0.875rem;
-      left: 0.875rem;
-      background: var(--accent);
-      color: #09090a;
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      font-weight: 700;
+      top: .75rem;
+      left: .75rem;
       z-index: 1;
+      padding: .3rem .6rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: .75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-    .p-info { padding: 0.875rem 0 0; }
-    .p-name {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      letter-spacing: 0.01em;
-    }
-    .p-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .p-price {
-      font-size: 0.8rem;
-      color: var(--fg-muted);
-    }
-    .p-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(244,239,230,0.15);
-    }
+    .p-info { padding-top: .8rem; }
+    .p-name { font-family: var(--font-display); font-size: .95rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
+    .p-row { display: flex; justify-content: space-between; align-items: center; margin-top: .2rem; }
+    .p-price { font-size: .9375rem; color: var(--fg-muted); }
+    .p-swatch { width: 14px; height: 14px; border: 1px solid rgb(244 239 230 / .45); border-radius: 50%; }
 
-    @media (max-width: 900px) {
-      .arrivals-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-      .p-card:nth-child(1) { grid-column: 1 / 2; margin-top: 0; }
-      .p-card:nth-child(2) { grid-column: 2 / 3; margin-top: 2rem; }
-      .p-card:nth-child(3) { grid-column: 1 / 2; margin-top: 0; }
-      .p-card:nth-child(4) { grid-column: 2 / 3; margin-top: 0; }
+    /* 分類や頭の帯から飛んだ先を、蛍光の枠で一度だけ示す */
+    .p-card:target .p-img, .feat:target, #store:target {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+      animation: aim 3s ease-in both;
     }
+    .p-card, .feat { scroll-margin-top: 2.5rem; }
+    .feat:target { outline-offset: -10px; }
+    @keyframes aim { 50% { outline-color: var(--accent); } to { outline-color: transparent; } }
 
     /* ── Marquee ─────────────────────────────────────── */
     .marquee {
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 0;
+      position: relative;
+      overflow: clip;
+      border-block: 1px solid var(--border);
       background: var(--bg-sub);
     }
-    .marquee-track {
-      display: flex;
-      white-space: nowrap;
-      animation: marqueeScroll 22s linear infinite;
-    }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 2.5rem;
-      padding-right: 2.5rem;
-      flex-shrink: 0;
-    }
+    .marquee-track { display: flex; width: max-content; padding: 1.5rem 0; white-space: nowrap; animation: marqueeScroll 22s linear infinite; }
+    .marquee-set { flex: none; display: flex; align-items: center; justify-content: space-around; gap: 2.5rem; min-width: 100vw; padding-right: 2.5rem; }
     .m-text {
       font-family: var(--font-display);
       font-size: clamp(1.75rem, 4vw, 3.25rem);
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--fg);
+      line-height: 1;
+      letter-spacing: .06em;
     }
-    .m-sep {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0;
+    .m-sep { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    @keyframes marqueeScroll { to { transform: translateX(-50%); } }
+
+    /* 押すと止まり、押した所から右へ順に倒れる。もう一度押すと逆の順に起きて流れる（手本：UI Moments「Domino Row」） */
+    .stop {
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 1;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      width: calc(var(--edge) + 3rem);
+      padding-left: var(--edge);
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg-sub);
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    @keyframes marqueeScroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
+    .stop i { width: 5px; height: 22px; background: var(--accent); }
+    .stop:focus-visible { outline-offset: -6px; }
+    .stop:active i { scale: 1 .8; }
+    .js .stop { display: flex; }
+    .js .marquee { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+    .m-text i { display: inline-block; font-style: normal; transform-origin: 100% 82%; }
+    .stop i { transform-origin: 100% 100%; }
+    .marquee i, .m-sep {
+      transition-property: rotate, translate;
+      transition-duration: .32s;
+      transition-timing-function: cubic-bezier(.5, 0, .75, 0);
+      transition-delay: calc(var(--m, 0) * var(--step, 0ms) * .8);
     }
+    .marquee:has([aria-pressed="true"]) .marquee-track { animation-play-state: paused; }
+    .marquee:has([aria-pressed="true"]) :is(i, .m-sep)[style] { rotate: 68deg; transition-delay: calc(var(--n) * var(--step)); }
+    .marquee:has([aria-pressed="true"]) .stop i[style] { rotate: 52deg; }
+    .marquee:has([aria-pressed="true"]) .m-sep[style] { translate: 1.1rem 0; }
 
     /* ── Brand Story ─────────────────────────────────── */
-    .story {
-      background: var(--fg);
-      color: var(--bg);
-      padding: 9rem 2.5rem;
-    }
+    .story { padding: var(--gap-y) var(--gutter); background: var(--fg); color: var(--bg); }
     .story-wrap { max-width: 960px; }
-    .story-tag {
-      font-size: 0.62rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #8A8478;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 3.5rem;
-    }
-    .story-tag::before {
-      content: '';
-      width: 2rem;
-      height: 1px;
-      background: #C8C3B8;
-      display: block;
-    }
+    .story .tag { color: var(--ink-muted); }
     .story-h2 {
       font-family: var(--font-display);
-      font-size: clamp(2.75rem, 7vw, 6rem);
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -0.025em;
-      margin-bottom: 4rem;
+      font-size: clamp(2.75rem, 14.4vw, 6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      margin-bottom: 2rem;
     }
-    .story-h2 .outline {
-      -webkit-text-stroke: 2px var(--bg);
-      color: transparent;
+    /* 中を抜いた文字。線を先に引き、地の色で中を塗って、字画の重なりを見せない */
+    .outline {
+      color: var(--bg);
+      -webkit-text-fill-color: var(--fg);
+      -webkit-text-stroke: .055em var(--bg);
+      paint-order: stroke fill;
     }
-    .story-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      font-size: 0.875rem;
-      line-height: 1.9;
-      color: #3A3830;
-    }
-    @media (max-width: 768px) {
-      .story-cols { grid-template-columns: 1fr; gap: 1.75rem; }
-    }
+    .story-cols { display: grid; gap: 1.25rem; color: #3A3830; line-height: 1.9; }
 
     /* ── Categories ──────────────────────────────────── */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
+    .cat-grid { display: grid; gap: 1.25rem; }
     .cat-card {
       position: relative;
-      overflow: hidden;
-      aspect-ratio: 3/4;
+      display: block;
+      aspect-ratio: 4/3;
+      overflow: clip;
       background: var(--bg-card);
+      transition: scale .25s var(--ease);
     }
-    .cat-card img {
-      filter: grayscale(25%) brightness(0.8);
-      transition: transform 1.1s var(--ease), filter 0.7s;
-    }
-    .cat-card:hover img {
-      transform: scale(1.05);
-      filter: grayscale(0%) brightness(0.9);
-    }
+    .cat-card:active { scale: .985; transition-duration: .06s; }
+    .cat-card picture { display: contents; }
+    .cat-card img { filter: grayscale(100%) brightness(.85); transition: scale .6s var(--ease), filter .4s; }
     .cat-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9,9,7,0.85) 25%, transparent 65%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 2rem;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgb(9 9 7 / .85) 25%, transparent 65%);
     }
     .cat-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.75rem);
+      font-size: clamp(2.25rem, 12vw, 3.5rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       line-height: 1;
-      margin-bottom: 0.875rem;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
     }
     .cat-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      gap: .6rem;
       color: var(--accent);
+      font-size: .875rem;
       font-weight: 700;
-      transition: gap 0.35s var(--ease);
-    }
-    .cat-link:hover { gap: 1.1rem; }
-    .cat-link::after { content: '→'; }
-    @media (max-width: 600px) {
-      .cat-grid { grid-template-columns: 1fr; }
-      .cat-card { aspect-ratio: 4/3; }
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
 
     /* ── Feature strip ───────────────────────────────── */
-    .features {
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .feat {
-      padding: 3rem 2.5rem;
-      border-right: 1px solid var(--border);
-    }
-    .feat:last-child { border-right: 0; }
-    .feat-icon { margin-bottom: 1.25rem; opacity: 0.5; }
-    .feat-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .feat-body {
-      font-size: 0.8rem;
-      color: var(--fg-muted);
-      line-height: 1.7;
-    }
-    @media (max-width: 768px) {
-      .features { grid-template-columns: 1fr; }
-      .feat { border-right: 0; border-bottom: 1px solid var(--border); }
-      .feat:last-child { border-bottom: 0; }
-    }
+    .features { display: grid; border-top: 1px solid var(--border); }
+    .feat { padding: 2rem var(--gutter); }
+    .feat + .feat { border-top: 1px solid var(--border); }
+    .feat-icon svg { display: block; width: 24px; height: 24px; margin-bottom: .9rem; color: var(--fg-muted); }
+    .feat-title { font-size: 1.0625rem; font-weight: 700; margin-bottom: .3rem; }
+    .feat-body { font-size: .9375rem; color: var(--fg-muted); }
 
     /* ── Footer ──────────────────────────────────────── */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 4rem 2.5rem 3rem;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 1.5rem;
+      padding: var(--gap-y) var(--gutter) 3rem;
+      border-top: 1px solid var(--border);
     }
-    .ft-logo {
-      font-family: var(--font-display);
-      font-size: 2.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      margin-bottom: 0.75rem;
-    }
-    .ft-tagline { font-size: 0.75rem; color: var(--fg-muted); letter-spacing: 0.1em; margin-bottom: 2rem; }
-    .ft-copy    { font-size: 0.68rem; color: var(--fg-muted); line-height: 1.7; }
-    .ft-heading {
-      font-size: 0.62rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      margin-bottom: 1.25rem;
-    }
-    .ft-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
+    .ft-brand { grid-column: 1 / -1; }
+    .ft-logo { font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; line-height: 1.2; letter-spacing: .15em; }
+    .ft-tagline { margin: .25rem 0 1.5rem; letter-spacing: .06em; }
+    .ft-copy { font-size: .8125rem; color: var(--fg-muted); }
+    #store { display: table; margin: .6rem 0 1.1rem; font-style: normal; }
+    .ft-heading { margin-bottom: .5rem; color: var(--fg-muted); font-family: var(--font-body); font-size: .8125rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .ft-list li { display: flex; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--fg-muted); }
+    .ft-list a, .site-nav a { transition: background-size .3s var(--ease), scale .2s var(--ease); }
     .ft-list a {
-      font-size: 0.82rem;
-      color: var(--fg-muted);
-      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--fg);
+      background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 8px) / 0 2px no-repeat;
     }
-    .ft-list a:hover { color: var(--fg); }
-    @media (max-width: 768px) {
-      footer { grid-template-columns: 1fr 1fr; }
-      .ft-brand { grid-column: 1 / -1; }
+    .ft-list a:active { scale: .97; }
+    .ft-list a:focus-visible { background-size: 100% 2px; }
+
+    /* ── Scroll reveal — JS が動いたときだけ、隠してから出す ── */
+    .js .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+    .js .reveal.in { opacity: 1; translate: 0 0; }
+    .js .d1 { transition-delay: .08s; }
+    .js .d2 { transition-delay: .16s; }
+    .js .d3 { transition-delay: .24s; }
+
+    @media (hover: hover) {
+      .cta:hover { translate: 0 -2px; }
+      .cta:hover::after, .cat-card:hover .cat-link::after { translate: .4rem 0; }
+      .logo:hover { color: var(--accent); }
+      .ft-list a:hover { background-size: 100% 2px; }
+      .p-card:hover img { scale: 1.07; filter: none; }
+      .cat-card:hover img { scale: 1.05; filter: grayscale(100%) brightness(1.05); }
+      .marquee:hover [aria-pressed="false"] i:first-child { rotate: 12deg; transition-delay: 0s; }
     }
-    @media (max-width: 480px) {
-      footer { grid-template-columns: 1fr; }
+
+    @media (min-width: 601px) {
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .cat-card { aspect-ratio: 3/4; }
+      .cat-overlay { padding: 2rem; }
+      .cat-title { font-size: clamp(2rem, 5vw, 3.75rem); }
+    }
+
+    @media (width >= 761px) {
+      :root { --head: 72px; --gap-y: 7rem; }
+      .menu-btn { display: none; }
+      #site-menu {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: clamp(1.25rem, 3vw, 2.5rem);
+        width: auto;
+        height: auto;
+        border: 0;
+        background: none;
+        color: inherit;
+        overflow: visible;
+      }
+      #site-menu a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: .8125rem;
+        font-weight: 500;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 10px) / 0 2px no-repeat;
+      }
+      #site-menu a:is(:hover, :focus-visible) { background-size: calc(100% - .12em) 2px; }
+      #site-menu a:active { scale: .97; }
+
+      .hero { padding-bottom: 4rem; }
+      .hero-h1 { font-size: clamp(3.5rem, min(12vw, 13.5svh), 10rem); margin-bottom: 2rem; }
+      .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+      .hero-img img { height: 100%; margin-top: 0; }
+      .hero-img::after { --top: rgb(9 9 7 / .55); }
+      .city-tag { position: absolute; top: 48%; right: var(--gutter); width: auto; margin: 0; text-align: right; }
+      .scroll-hint { display: grid; }
+
+      .tag { gap: 1rem; margin-bottom: 2.75rem; letter-spacing: .26em; }
+      .tag::before { width: 2rem; }
+      .story-h2 { margin-bottom: 3.5rem; }
+      .story-cols { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+
+      .features { grid-template-columns: repeat(3, 1fr); padding-inline: calc(var(--gutter) - 2.5rem); }
+      .feat { padding: 3rem 2.5rem; }
+      .feat + .feat { border-top: 0; }
+      .feat:not(:last-child) { border-right: 1px solid var(--border); }
+      footer { grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-top: 4rem; }
+      .ft-brand { grid-column: auto; }
+    }
+
+    @media (min-width: 901px) {
+      .arrivals-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+      .p-card:nth-child(1) { grid-column: 1 / 5; }
+      .p-card:nth-child(2) { grid-column: 5 / 9; margin-top: 5rem; }   /* intentional offset */
+      .p-card:nth-child(3) { grid-column: 9 / 13; }
+      .p-card:nth-child(4) { grid-column: 3 / 9; margin-top: 2.5rem; } /* intentional offset。右端は 2 枚目とそろえる */
+    }
+
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    @media print, (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+      .loader, .js .stop { display: none; }
+      .js .reveal { opacity: 1; translate: 0 0; }
     }
   </style>
 </head>
-<body>
-
-  <!-- Loader -->
-  <div class="loader" id="loader">
-    <span class="loader-logo">ARCH</span>
-    <div class="loader-bar"></div>
-  </div>
-
-  <!-- Grain -->
+<body id="top">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="loader" aria-hidden="true"><span class="loader-logo">ARCH</span><span class="loader-bar"></span></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Cursors -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <!-- ── Header ───────────────────────────────────────── -->
+  <header class="site-head" id="head">
+    <a class="logo" href="#top">ARCH</a>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16"/><path d="M2 13h16"/></svg><span>メニュー</span></button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#arrivals">Collection</a></li>
+        <li><a href="#story">About</a></li>
+        <li><a href="#store">Stores</a></li>
+        <li class="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Cart (0)</li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- ── Nav ──────────────────────────────────────────── -->
-  <nav id="nav">
-    <a href="#" class="nav-logo">ARCH</a>
-    <div class="nav-links">
-      <a href="#arrivals" class="nav-link">Collection</a>
-      <a href="#story" class="nav-link">About</a>
-      <a href="#" class="nav-link">Stores</a>
-      <a href="#" class="nav-cart nav-link">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <path d="M16 10a4 4 0 01-8 0"/>
-        </svg>
-        Cart (0)
-      </a>
-    </div>
-  </nav>
-
-  <!-- ── Hero ─────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80" alt="ARCH fictional streetwear campaign" id="heroImg" />
-    </div>
-    <div class="hero-city-tag" aria-hidden="true"><span>Shibuya street signal</span><span>Drop 01 / 23:00</span></div>
-
-    <!-- eyebrowはhero内にabsoluteで配置 — hero-bodyのflowに乗せないことでh1拡大時に枠外へ押し出されない -->
-    <p class="hero-eyebrow">SS 2026 — New Collection</p>
-
-    <div class="hero-body">
-      <h1 class="hero-h1">
-        <span class="line-wrap"><span class="line">WEAR</span></span>
-        <span class="line-wrap"><span class="line">WHAT</span></span>
-        <span class="line-wrap"><span class="line">YOU</span></span>
-        <span class="line-wrap"><span class="line" style="color:var(--accent)">MEAN.</span></span>
-      </h1>
-      <div class="hero-foot">
-        <p class="hero-sub">
-          自分の言葉で語れる服を。<br>
-          ARCHは"正直に生きる"をテーマにしたセレクトショップです。
-        </p>
-        <a href="#arrivals" class="hero-cta">New Arrivals</a>
-      </div>
-    </div>
-
-    <div class="scroll-hint" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ── New Arrivals ──────────────────────────────────── -->
-  <section class="section" id="arrivals">
-    <p class="tag">New Arrivals — SS 2026</p>
-    <div class="arrivals-grid">
-
-      <div class="p-card reveal">
-        <div class="p-img">
-          <span class="p-badge">New</span>
-          <img src="https://picsum.photos/seed/archp1/600/800" alt="Heavy Cotton Oversized Tee" loading="lazy" />
-        </div>
-        <div class="p-info">
-          <p class="p-name">Heavy Cotton Oversized Tee</p>
-          <div class="p-row">
-            <span class="p-price">¥6,800</span>
-            <span class="p-swatch" style="background:#1E1E1C;"></span>
-          </div>
+  <main id="main">
+    <!-- ── Hero ───────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-img"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=60" srcset="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=60 800w, https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=60 1200w, https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=60 1600w, https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=60 2200w" sizes="100vw" alt="バスケットゴールの前に立つ、短い丈のパーカーと太いスウェットパンツのモデル" fetchpriority="high"></div>
+      <p class="eyebrow">SS 2026 — New Collection</p>
+      <p class="city-tag" aria-hidden="true"><span>Shibuya street signal</span><span>Drop 01 / 23:00</span></p>
+      <div class="hero-body">
+        <h1 class="hero-h1" lang="en">
+          <span class="line-wrap"><span class="line">WEAR</span></span>
+          <span class="line-wrap"><span class="line">WHAT</span></span>
+          <span class="line-wrap"><span class="line">YOU</span></span>
+          <span class="line-wrap"><span class="line">MEAN.</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-sub jp">自分の言葉で<wbr>語れる服を。<br>ARCHは<wbr>「正直に生きる」を<wbr>テーマにした<wbr>ブランドです。</p>
+          <a class="cta" href="#arrivals">New Arrivals</a>
         </div>
       </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll<span class="scroll-line"></span></p>
+    </section>
 
-      <div class="p-card reveal d1">
-        <div class="p-img">
-          <img src="https://picsum.photos/seed/archp2/600/800" alt="Washed Denim Jacket" loading="lazy" />
-        </div>
-        <div class="p-info">
-          <p class="p-name">Washed Denim Jacket</p>
-          <div class="p-row">
-            <span class="p-price">¥14,800</span>
-            <span class="p-swatch" style="background:#3A5070;"></span>
-          </div>
-        </div>
+    <!-- ── New Arrivals ───────────────────────────────── -->
+    <section class="section" id="arrivals">
+      <h2 class="tag">New Arrivals — SS 2026</h2>
+      <div class="arrivals-grid">
+        <article class="p-card reveal" id="tee">
+          <div class="p-img"><span class="p-badge">New</span><img src="https://images.unsplash.com/photo-1778759335271-91d85dacaf96?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1778759335271-91d85dacaf96?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1778759335271-91d85dacaf96?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1778759335271-91d85dacaf96?auto=format&fit=crop&w=800&h=1067&q=70 800w" sizes="(min-width: 901px) 30vw, 44vw" alt="黒い背景の前に立つ、黒いオーバーサイズのTシャツの男性" loading="lazy" decoding="async"></div>
+          <div class="p-info"><h3 class="p-name">Heavy Cotton Oversized Tee</h3><p class="p-row"><span class="p-price">¥6,800</span><span class="p-swatch" style="background:#1E1E1C"></span></p></div>
+        </article>
+        <article class="p-card reveal d1" id="denim">
+          <div class="p-img"><img src="https://images.unsplash.com/photo-1527016021513-b09758b777bd?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1527016021513-b09758b777bd?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1527016021513-b09758b777bd?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1527016021513-b09758b777bd?auto=format&fit=crop&w=800&h=1067&q=70 800w" sizes="(min-width: 901px) 30vw, 44vw" alt="色落ちしたデニムジャケットの前を両手で持ち、からし色のニットをのぞかせた着こなし" loading="lazy" decoding="async"></div>
+          <div class="p-info"><h3 class="p-name">Washed Denim Jacket</h3><p class="p-row"><span class="p-price">¥14,800</span><span class="p-swatch" style="background:#3A5070"></span></p></div>
+        </article>
+        <article class="p-card reveal d2" id="cargo">
+          <div class="p-img"><span class="p-badge">Limited</span><img src="https://images.unsplash.com/photo-1714030282710-4f003762bfb1?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.7&fp-z=1.4&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1714030282710-4f003762bfb1?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.7&fp-z=1.4&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1714030282710-4f003762bfb1?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.7&fp-z=1.4&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1714030282710-4f003762bfb1?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.7&fp-z=1.4&w=800&h=1067&q=70 800w" sizes="(min-width: 901px) 30vw, 44vw" alt="白いTシャツに、暗いオリーブ色のゆったりしたカーゴパンツを合わせた立ち姿" loading="lazy" decoding="async"></div>
+          <div class="p-info"><h3 class="p-name">Relaxed Cargo Pants</h3><p class="p-row"><span class="p-price">¥12,800</span><span class="p-swatch" style="background:#585040"></span></p></div>
+        </article>
+        <article class="p-card reveal d3" id="coach">
+          <div class="p-img"><img src="https://images.unsplash.com/photo-1640753138783-feb605ed090b?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1640753138783-feb605ed090b?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1640753138783-feb605ed090b?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1640753138783-feb605ed090b?auto=format&fit=crop&w=800&h=1067&q=70 800w, https://images.unsplash.com/photo-1640753138783-feb605ed090b?auto=format&fit=crop&w=1200&h=1600&q=70 1200w" sizes="(min-width: 901px) 46vw, 44vw" alt="街の広場で、ベージュのゆったりしたジャケットの前に手を添える、キャップ姿の男性" loading="lazy" decoding="async"></div>
+          <div class="p-info"><h3 class="p-name">Oversized Coach Jacket</h3><p class="p-row"><span class="p-price">¥16,800</span><span class="p-swatch" style="background:#B8B0A0"></span></p></div>
+        </article>
       </div>
+    </section>
 
-      <div class="p-card reveal d2">
-        <div class="p-img">
-          <span class="p-badge">Limited</span>
-          <img src="https://picsum.photos/seed/archp3/600/800" alt="Relaxed Cargo Pants" loading="lazy" />
-        </div>
-        <div class="p-info">
-          <p class="p-name">Relaxed Cargo Pants</p>
-          <div class="p-row">
-            <span class="p-price">¥12,800</span>
-            <span class="p-swatch" style="background:#585040;"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-card reveal d3">
-        <div class="p-img">
-          <img src="https://picsum.photos/seed/archp4/600/800" alt="Oversized Coach Jacket" loading="lazy" />
-        </div>
-        <div class="p-info">
-          <p class="p-name">Oversized Coach Jacket</p>
-          <div class="p-row">
-            <span class="p-price">¥16,800</span>
-            <span class="p-swatch" style="background:#B8B0A0;"></span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── Marquee ───────────────────────────────────────── -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-item"><span class="m-text">WEAR WHAT YOU MEAN</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">SS 2026</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">ARCH</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">TOKYO · SHIBUYA</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">WEAR WHAT YOU MEAN</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">SS 2026</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">ARCH</span><span class="m-sep"></span></div>
-      <div class="marquee-item"><span class="m-text">TOKYO · SHIBUYA</span><span class="m-sep"></span></div>
-    </div>
-  </div>
-
-  <!-- ── Brand Story ───────────────────────────────────── -->
-  <section class="story" id="story">
-    <div class="story-wrap">
-      <p class="story-tag reveal">Our Philosophy</p>
-      <h2 class="story-h2 reveal d1">
-        服は言語だ。<br>
-        <span class="outline">あなたは</span><br>
-        何を語る?
-      </h2>
-      <div class="story-cols reveal d2">
-        <p>ARCHは「自分に正直であること」を信じるブランドです。流行を追いかけるのではなく、あなた自身の声が服を通して伝わるように—そんなセレクションを続けています。</p>
-        <p>2021年、渋谷の小さなショールームから始まったARCHは、いまも変わらず「本当に好きか」だけをセレクトの基準に置いています。</p>
+    <!-- ── Marquee ────────────────────────────────────── -->
+    <div class="marquee">
+      <button class="stop" type="button" aria-pressed="false" aria-label="流れる文字を止める"><i></i><i></i></button>
+      <div class="marquee-track" aria-hidden="true">
+        <div class="marquee-set"><span class="m-text">WEAR WHAT YOU MEAN</span><span class="m-sep"></span><span class="m-text">SS 2026</span><span class="m-sep"></span><span class="m-text">ARCH</span><span class="m-sep"></span><span class="m-text">TOKYO · SHIBUYA</span><span class="m-sep"></span></div>
+        <div class="marquee-set"><span class="m-text">WEAR WHAT YOU MEAN</span><span class="m-sep"></span><span class="m-text">SS 2026</span><span class="m-sep"></span><span class="m-text">ARCH</span><span class="m-sep"></span><span class="m-text">TOKYO · SHIBUYA</span><span class="m-sep"></span></div>
       </div>
     </div>
-  </section>
 
-  <!-- ── Categories ────────────────────────────────────── -->
-  <section class="section">
-    <p class="tag">Shop by Category</p>
-    <div class="cat-grid">
-      <div class="cat-card reveal">
-        <img src="https://picsum.photos/seed/arch-tops/800/1067" alt="Tops" loading="lazy" />
-        <div class="cat-overlay">
-          <h3 class="cat-title">Tops</h3>
-          <a href="#" class="cat-link">Shop Now</a>
+    <!-- ── Brand Story ────────────────────────────────── -->
+    <section class="story" id="story">
+      <div class="story-wrap">
+        <p class="tag reveal">Our Philosophy</p>
+        <h2 class="story-h2 reveal d1">服は言語だ。<br><span class="outline">あなたは</span><br>何を語る?</h2>
+        <div class="story-cols jp reveal d2">
+          <p>ARCHは<wbr>「自分に<wbr>正直であること」を<wbr>信じる<wbr>ブランドです。流行を<wbr>追いかける<wbr>のではなく、あなた自身の<wbr>声が<wbr>服を通して<wbr>伝わるように。そんな<wbr>服づくりを<wbr>続けています。</p>
+          <p>2021年、渋谷の<wbr>小さな<wbr>ショールームから<wbr>始まった<wbr>ARCHは、いまも<wbr>変わらず<wbr>「本当に好きか」<wbr>だけを<wbr>服づくりの<wbr>基準に<wbr>置いています。</p>
         </div>
       </div>
-      <div class="cat-card reveal d1">
-        <img src="https://picsum.photos/seed/arch-bots/800/1067" alt="Bottoms" loading="lazy" />
-        <div class="cat-overlay">
-          <h3 class="cat-title">Bottoms</h3>
-          <a href="#" class="cat-link">Shop Now</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Feature strip ─────────────────────────────────── -->
-  <div class="features">
-    <div class="feat reveal">
-      <div class="feat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-        </svg>
-      </div>
-      <p class="feat-title">送料無料</p>
-      <p class="feat-body">¥8,000以上のご注文で全国送料無料。翌日配達エリアあり。</p>
-    </div>
-    <div class="feat reveal d1">
-      <div class="feat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-          <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
-        </svg>
-      </div>
-      <p class="feat-title">30日間返品保証</p>
-      <p class="feat-body">サイズが合わなかった場合も安心。未使用品に限り30日間返品を承ります。</p>
-    </div>
-    <div class="feat reveal d2">
-      <div class="feat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-      </div>
-      <p class="feat-title">サステナブル素材</p>
-      <p class="feat-body">オーガニックコットン・リサイクル素材を積極採用。地球への誠実さも、ARCHのスタンス。</p>
-    </div>
-  </div>
+    <!-- ── Categories ─────────────────────────────────── -->
+    <section class="section">
+      <h2 class="tag">Shop by Category</h2>
+      <ul class="cat-grid">
+        <li class="reveal"><a class="cat-card" href="#tee"><picture><source media="(max-width: 600px)" srcset="https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=0.3&w=480&h=360&q=70 480w, https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=0.3&w=960&h=720&q=70 960w" sizes="90vw"><img src="https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&w=840&h=1120&q=70" srcset="https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&w=840&h=1120&q=70 840w, https://images.unsplash.com/photo-1633292750937-120a94f5c2bb?auto=format&fit=crop&w=1200&h=1600&q=70 1200w" sizes="46vw" alt="" loading="lazy" decoding="async"></picture><div class="cat-overlay"><h3 class="cat-title">Tops</h3><span class="cat-link">Shop Now</span></div></a></li>
+        <li class="reveal d1"><a class="cat-card" href="#cargo"><picture><source media="(max-width: 600px)" srcset="https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=0.35&w=480&h=360&q=70 480w, https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=0.35&w=960&h=720&q=70 960w" sizes="90vw"><img src="https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&w=840&h=1120&q=70" srcset="https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&w=840&h=1120&q=70 840w, https://images.unsplash.com/photo-1584302052177-2e90841dad6a?auto=format&fit=crop&w=1200&h=1600&q=70 1200w" sizes="46vw" alt="" loading="lazy" decoding="async"></picture><div class="cat-overlay"><h3 class="cat-title">Bottoms</h3><span class="cat-link">Shop Now</span></div></a></li>
+      </ul>
+    </section>
 
-  <!-- ── Footer ────────────────────────────────────────── -->
+    <!-- ── Feature strip ──────────────────────────────── -->
+    <section class="features" aria-label="送料・返品・素材">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h2 class="feat-title">送料無料</h2>
+        <p class="feat-body jp">¥8,000以上の<wbr>ご注文で<wbr>全国送料無料。翌日配達エリアあり。</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+        <h2 class="feat-title">30日間返品保証</h2>
+        <p class="feat-body jp">サイズが<wbr>合わなかった<wbr>場合も安心。未使用品に限り<wbr>30日間<wbr>返品を<wbr>承ります。</p>
+      </div>
+      <div class="feat reveal d2" id="sustain">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h2 class="feat-title">サステナブル素材</h2>
+        <p class="feat-body jp">オーガニックコットン・<wbr>リサイクル素材を<wbr>積極採用。地球への<wbr>誠実さも、ARCHの<wbr>スタンス。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
   <footer>
     <div class="ft-brand">
       <p class="ft-logo">ARCH</p>
       <p class="ft-tagline">Wear What You Mean</p>
-      <p class="ft-copy">
-        © 2026 ARCH All rights reserved.<br>
-        渋谷区神南1-X-X, Tokyo<br><br>
-        Design Study — GitHub Pages<br>
-        架空ブランド / Fictional brand
-      </p>
-    </div>
-    <div>
-      <p class="ft-heading">Shop</p>
-      <div class="ft-list">
-        <a href="#">New Arrivals</a>
-        <a href="#">Tops</a>
-        <a href="#">Bottoms</a>
-        <a href="#">Outerwear</a>
-        <a href="#">Accessories</a>
+      <div class="ft-copy">
+        <p>© 2026 ARCH All rights reserved.</p>
+        <address id="store">渋谷区神南1-X-X, Tokyo</address>
+        <p>Design Study — GitHub Pages<br>架空ブランド / Fictional brand</p>
       </div>
     </div>
     <div>
-      <p class="ft-heading">Info</p>
-      <div class="ft-list">
-        <a href="#">About ARCH</a>
-        <a href="#">Store Info</a>
-        <a href="#">Sustainability</a>
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-      </div>
+      <h2 class="ft-heading">Shop</h2>
+      <ul class="ft-list">
+        <li><a href="#arrivals">New Arrivals</a></li>
+        <li><a href="#tee">Tops</a></li>
+        <li><a href="#cargo">Bottoms</a></li>
+        <li><a href="#denim">Outerwear</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ft-heading">Info</h2>
+      <ul class="ft-list">
+        <li><a href="#story">About ARCH</a></li>
+        <li><a href="#store">Store Info</a></li>
+        <li><a href="#sustain">Sustainability</a></li>
+        <li>Instagram</li>
+        <li>TikTok</li>
+      </ul>
     </div>
   </footer>
 
   <script>
-    /* ── Loader ─────────────────────────────── */
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('loader').classList.add('gone');
-        document.getElementById('heroImg').style.transform = 'scale(1)';
-      }, 1400);
-    });
+    /* 頭の帯：少し流したら地を敷く */
+    const head = document.getElementById('head');
+    const shade = () => head.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', shade, { passive: true });
+    shade();
 
-    /* ── Custom cursor ───────────────────────── */
-    const dot  = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let rx = 0, ry = 0;
+    /* メニュー：行き先を選んだら閉じる。横並びの幅になったときも閉じる */
+    const menu = document.getElementById('site-menu');
+    const shut = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', e => { if (e.target.closest('a')) shut(); });
+    matchMedia('(min-width: 761px)').addEventListener('change', shut);
 
-    document.addEventListener('mousemove', e => {
-      dot.style.left  = e.clientX + 'px';
-      dot.style.top   = e.clientY + 'px';
-      rx += (e.clientX - rx) * 0.12;
-      ry += (e.clientY - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
 
-    function tick() {
-      rx += (parseFloat(dot.style.left || 0) - rx) * 0.12;
-      ry += (parseFloat(dot.style.top  || 0) - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(tick);
-    }
-    tick();
+      /* 現れる演出：一気に下まで飛んでも、通り過ぎたものは必ず出す（上の余白を大きく取る） */
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      }), { rootMargin: '99999px 0px -40px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    const hovers = document.querySelectorAll('a, button, .p-card, .cat-card');
-    hovers.forEach(el => {
-      el.addEventListener('mouseenter', () => { dot.classList.add('hover'); ring.classList.add('hover'); });
-      el.addEventListener('mouseleave', () => { dot.classList.remove('hover'); ring.classList.remove('hover'); });
-    });
-
-    /* ── Nav scroll style ────────────────────── */
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
-
-    /* ── Scroll reveal ───────────────────────── */
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+      /* 流れる文字：1 文字ずつに分け、押した所から右へ順番を振る（倒れ方・起き方は CSS） */
+      const band = document.querySelector('.marquee');
+      const stop = band.querySelector('.stop');
+      band.querySelectorAll('.m-text').forEach(text => { text.innerHTML = text.textContent.replace(/\S/g, '<i>$&</i>'); });
+      const pieces = [...band.querySelectorAll('i, .m-sep')];
+      band.addEventListener('click', e => {
+        const down = stop.getAttribute('aria-pressed') === 'false';
+        if (down) {
+          const from = Math.max(e.clientX, stop.getBoundingClientRect().right);
+          pieces.forEach(piece => piece.removeAttribute('style'));
+          const row = pieces.filter(piece => {
+            const box = piece.getBoundingClientRect();
+            return stop.contains(piece) || (box.right > from && box.left < innerWidth);
+          });
+          band.style.setProperty('--step', Math.min(70, 1000 / row.length) + 'ms');
+          row.forEach((piece, n) => { piece.style.setProperty('--n', n); piece.style.setProperty('--m', row.length - 1 - n); });
+        }
+        stop.setAttribute('aria-pressed', down);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    /* ── Hero parallax ───────────────────────── */
-    const heroH1 = document.querySelector('.hero-h1');
-    window.addEventListener('scroll', () => {
-      if (heroH1 && window.scrollY < window.innerHeight) {
-        heroH1.style.transform = `translateY(${window.scrollY * 0.12}px)`;
-      }
-    }, { passive: true });
+    }
   </script>
 </body>
 </html>
