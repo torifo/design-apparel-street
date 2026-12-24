@@ -26,7 +26,7 @@ ARCH is a fictional brand created for this design study. It is not a real brand,
 - **Color**: Off-black `#090907` × cyber lime `#C8FF00` × cream `#F4EFE6`
 - **Typography**: Clash Display (display) × DM Sans (body)
 - **Aesthetic**: Highsnobiety editorial × Shibuya streetwear
-- **UX**: Custom cursor, film grain overlay, parallax hero typography, asymmetric grid break, infinite marquee
+- **UX**: Film grain overlay, parallax hero typography, asymmetric grid break, a marquee whose letters topple like dominoes when pressed
 
 ## Tech Stack
 
@@ -86,7 +86,7 @@ ARCHは、このデザイン研究のために作成した架空ブランドで�
 - **カラー**: オフブラック × サイバーライム × クリーム
 - **フォント**: Clash Display（見出し）× DM Sans（本文）
 - **世界観**: Highsnobiety × 渋谷エディトリアル
-- **UX**: カスタムカーソル、フィルムグレイン、超大型パララックスタイポグラフィ、グリッドブレイク
+- **UX**: フィルムグレイン、超大型パララックスタイポグラフィ、グリッドブレイク、押すと文字がドミノのように倒れる帯
 
 ## 技術
 
